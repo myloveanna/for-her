@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* SECTION STYLE */
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 40px;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    animation:slowZoom 20s infinite alternate;
+}
+
+@keyframes slowZoom{
+    from{background-size:100%;}
+    to{background-size:110%;}
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+}
+
+.content{
+    position:relative;
+    max-width:850px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 1.5s ease;
+}
+
+.content.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+p{
+    font-size:18px;
+    line-height:1.9;
+    white-space:pre-line;
+    text-shadow:0 0 12px rgba(255,255,255,0.4);
+}
+
+/* START SCREEN */
+#startScreen{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:3000;
+    transition:opacity 1s ease;
+}
+
+.startText{
+    font-size:26px;
+    animation:pulse 1.5s infinite;
+    cursor:pointer;
+}
+
+@keyframes pulse{
+    0%{opacity:0.4;}
+    50%{opacity:1;}
+    100%{opacity:0.4;}
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    font-weight:bold;
+    cursor:pointer;
+    background:white;
+    color:black;
+    z-index:2000;
+}
+
+/* FLOATING HEARTS */
+.hearts span{
+    position:fixed;
+    bottom:-10%;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    opacity:0.15;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* GRAIN EFFECT */
+.grain{
+    pointer-events:none;
+    position:fixed;
+    inset:0;
+    background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity:0.08;
+    z-index:2500;
+}
+
+/* ENDING */
+#ending{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 2s ease;
+    z-index:2600;
+}
+
+.endingText{
+    font-size:22px;
+    line-height:2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<div id="startScreen">
+    <div class="startText" onclick="startWebsite()">
+        pencet disini sayang 🤍
+    </div>
+</div>
+
+<button class="music-btn" onclick="toggleMusic()">Pause Music ⏸</button>
+
+<audio id="bgMusic" src="musik.mp3"></audio>
+
+<div class="hearts"></div>
+
+<!-- LAYER 1 -->
+<section style="background-image:url('foto1.jpg')">
+<div class="overlay"></div>
+<div class="content"><p>
+Just Only One Song
+Mungkin menurut orang-orang lagu ini buat ngegalau but sorryy... for me, this song is not just about being sad
+Lagu ini benar-benar mendeskripsikan "kamu" bahkan kalau diartiin pun judul lagunya "Tentang Kamu"
+Baru Intro aja langsung mulai intronya momen bahagia sama kamu dikepala aku ahhahaha
+</p></div>
+</section>
+
+<!-- LAYER 2 -->
+<section style="background-image:url('foto2.jpg')">
+<div class="overlay"></div>
+<div class="content"><p>
+Kamu masih inget ga? ini pertama kali foto kita pegangan tau hahahaha kalo diinget-inget lucu kan momennya? "anna" "emh??" kita ulangin ini berkali-kali sampe akhirnya aku punya keberaniann ahowhaowhahwo
+</p></div>
+</section>
+
+<!-- LAYER 3 -->
+<section style="background-image:url('foto3.jpg')">
+<div class="overlay"></div>
+<div class="content"><p>
+Ini foto kita berdua pertama kali gasii??hahaha keliatan canggung banget kan akunya. but that's where my happy point appeared, I felt that this time I was appreciated yang padahal aku gapernah cape ngasih tau kalo aku tuh ga cocok didepan kamera
+kamu dengan yakinnya berusaha ngeyakinin aku sampe percaya diri ahwohawo lucuuuuu, i love you somuchh pacarkuuuu....
+</p></div>
+</section>
+
+<!-- LAYER 4 -->
+<section style="background-image:url('foto4.jpg')">
+<div class="overlay"></div>
+<div class="content"><p>
+PERTAMA KALI PHOTOBOOTH KU??YESSS
+pertama kali selama hidup 18 tahun, atau 19 tahun ya??aku lupa eheheh pokonya ini pertama kali photobooth aku dan pertama kali aku di kiss?WKWKWKKW JUJUR TERKEJUT DAN GAAKAN AKU LUPAIN MOMEN ITUU THAT'S SO CUTE MY GIRLL HAHAHAH
+</p></div>
+</section>
+
+<!-- LAYER 5 -->
+<section style="background-image:url('foto5.jpg')">
+<div class="overlay"></div>
+<div class="content"><p>
+Karena akuu gaada foto kamu pas belajar jadii yaaa.... yaudahlah yaa pake foto apa itu namanya foto diem diem lupaa yaa itulah pokonya. semangat ya sayangku menuju UNJ aku yakin kamu bisa aku percaya kamu bisa, kamu kuatt ga kaya aku yang bahkan udah kena mental diawal sampe akhirnya sekarang menyesalii. dannnnn selamat legal pacarkuuuu, selamat merayakan dan merasakann diri kamu di 18 tahun dan kedepannyaaa, aku akan selalu mencintaimu dan gaakan berkurang rasa cinta aku kekamuuuuuuuuuuuu HARI KE HARI MAKIN NAMBAH BOSSSS AWHOAHWHAWOHAWOHAWOHAWO. wish me for u semogaaa apapun yang disemogakan tersemogakan dannn..... semoga hobi yang dibayar itu terus berlanjut sampai punya keturunan dan nurun ke turunannyaa hihihihh, semangatttt terus selalu hari harinyaa I will always be here to accompany you in any situation, I love you so much...
+</p></div>
+</section>
+
+<div id="ending">
+    <div class="endingText">
+        🤍🤍🤍  
+        once again...  
+        selamat ulang tahun sayangku  
+        i love you endlessly  
+        🤍🤍🤍
+    </div>
+</div>
+
+<script>
+let music=document.getElementById("bgMusic");
+let button=document.querySelector(".music-btn");
+
+function startWebsite(){
+    let clickSound=new Audio("https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3");
+    clickSound.volume=0.3;
+    clickSound.play();
+    music.play();
+    document.getElementById("startScreen").style.opacity="0";
+    setTimeout(()=>{document.getElementById("startScreen").style.display="none";},1000);
+}
+
+/* floating hearts generator */
+const heartsContainer=document.querySelector(".hearts");
+for(let i=0;i<15;i++){
+    let heart=document.createElement("span");
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=(6+Math.random()*10)+"s";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    heartsContainer.appendChild(heart);
+}
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        button.innerText="Pause Music ⏸";
+    }else{
+        music.pause();
+        button.innerText="Play Music 🎵";
+    }
+}
+
+/* scroll reveal */
+const contents=document.querySelectorAll(".content");
+function reveal(){
+    const trigger=window.innerHeight*0.85;
+    contents.forEach(c=>{
+        if(c.getBoundingClientRect().top<trigger){
+            c.classList.add("show");
+        }
+    });
+}
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
+
+/* ending */
+window.addEventListener("scroll",function(){
+    if((window.innerHeight+window.scrollY)>=document.body.offsetHeight-5){
+        document.getElementById("ending").style.opacity="1";
+    }
+});
+</script>
+
+</body>
+</html>
